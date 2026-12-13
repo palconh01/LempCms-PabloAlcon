@@ -1,0 +1,61 @@
+# -*- mode: ruby -*-
+# =====================================================================
+# Vagrantfile - WordPress sobre LEMP en Debian 12
+# =====================================================================
+
+# ---- Lectura de variables desde .env (o .env.example si no existe) ----
+def cargar_env(ruta)
+  vars = {}
+  File.readlines(ruta, chomp: true).each do |linea|
+    linea = linea.strip
+    next if linea.empty? || linea.start_with?("#")
+    clave, valor = linea.split("=", 2)
+    # Quitamos comillas envolventes, si las hubiera
+    vars[clave.strip] = valor.to_s.strip.gsub(/\A["']|["']\z/, "")
+  end
+  vars
+end
+
+fichero_env = File.exist?(File.join(__dir__, ".env")) ? ".env" : ".env.example"
+puts "==> Usando variables de#{fichero_env}"
+VARS = cargar_env(File.join(__dir__, fichero_env))
+
+Vagrant.configure("2") do |config|
+  # Imagen base: Debian 12 "bookworm"
+  config.vm.box = "debian/bookworm64"
+  config.vm.box_check_update = false
+  config.vm.boot_timeout = 600
+
+  # Nombre de la máquina en Vagrant y hostname dentro del sistema
+  config.vm.define "lempPablo"
+  config.vm.hostname = "lempPablo"
+
+  # Puertos mapeados: 8080 -> 80 (HTTP) y 8443 -> 443 (HTTPS)
+  # auto_correct: false hace que falle si el puerto está ocupado
+  # en lugar de cambiarlo en silencio por otro.
+  config.vm.network "forwarded_port", guest: 80,  host: 8080,
+                    host_ip: "127.0.0.1", auto_correct: false
+  config.vm.network "forwarded_port", guest: 443, host: 8443,
+                    host_ip: "127.0.0.1", auto_correct: false
+
+  # Desactivamos la carpeta sincronizada: no la necesitamos y así
+  # funciona en cualquier sistema (sin depender de rsync).
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # Recursos de la máquina virtual en VirtualBox
+  config.vm.provider "virtualbox" do |vb|
+    vb.name   = "lempPablo"
+    vb.memory = 2048
+    vb.cpus   = 2
+  end
+
+  # ---- Aprovisionamiento (se ejecuta en este orden) ----
+  config.vm.provision "lemp",       type: "shell", path: "provision/lemp.sh",      env: VARS
+  config.vm.provision "wordpress",  type: "shell", path: "provision/wordpress.sh", env: VARS
+  config.vm.provision "https",      type: "shell", path: "provision/https.sh",     env: VARS
+  config.vm.provision "audit-antes",   type: "shell", path: "provision/audit.sh",
+                      args: ["antes"],   env: VARS
+  config.vm.provision "hardening",  type: "shell", path: "provision/hardening.sh", env: VARS
+  config.vm.provision "audit-despues", type: "shell", path: "provision/audit.sh",
+                      args: ["despues"], env: VARS
+end
