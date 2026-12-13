@@ -1178,8 +1178,6 @@ Los informes completos están en la carpeta `audit/` del repositorio.
 
 ### 11.2 Tabla de hallazgos
 
-> **PENDIENTE (borrar esta nota al terminar):** revisa esta tabla con tus dos informes reales. Deja solo los hallazgos que aparecen en `wpscan_antes.txt` y completa la columna «Resultado después» con lo que muestre `wpscan_despues.txt`. Si algún dato no coincide, corrígelo.
-> 
 
 | Hallazgo | Riesgo | Medida aplicada | Resultado después |
 | --- | --- | --- | --- |
