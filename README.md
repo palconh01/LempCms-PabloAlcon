@@ -1,8 +1,12 @@
 # Despliegue automatizado de WordPress con pila LEMP, HTTPS y auditoría con WPScan
 
 **Autor:** Pablo
+
 **Módulo:** IAW
+
 **Fecha:** 13/12/2026
+
+**Enlace al screencast:** `https://drive.google.com/file/d/14Dg8gEFpAAGfBRr-zDyl-EGMaIpVfct1/view?usp=drive_link`
 
 ---
 
