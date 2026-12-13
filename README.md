@@ -1181,12 +1181,12 @@ Los informes completos están en la carpeta `audit/` del repositorio.
 
 | Hallazgo | Riesgo | Medida aplicada | Resultado después |
 | --- | --- | --- | --- |
-| Versión de WordPress visible (etiqueta `generator`, feeds y parámetros `?ver=`) | Medio: permite buscar vulnerabilidades de esa versión concreta | mu-plugin que elimina el generador y los `?ver=` | [completar con el informe «después»] |
+| Versión de WordPress visible (etiqueta `generator`, feeds y parámetros `?ver=`) | Medio: permite buscar vulnerabilidades de esa versión concreta | mu-plugin que elimina el generador y los `?ver=` | |
 | `readme.html` y `license.txt` accesibles | Bajo/medio: revelan la versión de WordPress | Ficheros borrados y respuesta 404 en Nginx | 404 al acceder a `/readme.html` |
 | Versión de Nginx en la cabecera `Server` | Bajo: revela software y versión | `server_tokens off` | La cabecera solo muestra `nginx` |
-| Ficheros `readme.txt` de plugins y temas accesibles | Bajo: revelan versiones | Regla de Nginx que devuelve 404 | [completar con el informe «después»] |
-| XML-RPC activo (`xmlrpc.php`) | Medio: facilita fuerza bruta y amplificación de ataques | Desactivado en el mu-plugin y bloqueado en Nginx | [completar con el informe «después»] |
-| Usuario administrador enumerable (por autor y por el feed RSS) | Medio: facilita ataques de fuerza bruta al conocer el login | Bloqueo de `?author=N` y `/author/`, REST cerrada y cambio del nombre visible y el «nicename» | [completar con el informe «después»] |
+| Ficheros `readme.txt` de plugins y temas accesibles | Bajo: revelan versiones | Regla de Nginx que devuelve 404 |  |
+| XML-RPC activo (`xmlrpc.php`) | Medio: facilita fuerza bruta y amplificación de ataques | Desactivado en el mu-plugin y bloqueado en Nginx |  |
+| Usuario administrador enumerable (por autor y por el feed RSS) | Medio: facilita ataques de fuerza bruta al conocer el login | Bloqueo de `?author=N` y `/author/`, REST cerrada y cambio del nombre visible y el «nicename» |  |
 | Edición de ficheros desde el panel | Alto: un administrador comprometido podría inyectar código | `DISALLOW_FILE_EDIT` | Los editores de archivos desaparecen del panel |
 | Sin límite de intentos de inicio de sesión | Alto: permite ataques de fuerza bruta | Plugin Limit Login Attempts Reloaded | Bloqueo temporal tras varios intentos fallidos |
 
